@@ -1,0 +1,13 @@
+@layout()
+<div>
+    <div>
+    @if(auth.isAuthenticated)
+    <p>
+    {{auth.user.email}}
+    </p>
+    @endif
+    </div>
+    @include('pages/url/form')
+    @include('pages/url/list')
+</div>
+@end

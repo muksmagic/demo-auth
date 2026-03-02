@@ -1,0 +1,29 @@
+
+
+    <section>
+    <h1>
+    Creez votre post
+    </h1>
+
+    @form({ route: 'post.store', method: 'POST' })
+        <div>
+          @field.root({ name: 'title' })
+            @!field.label({ text: 'Titre' })
+            @!input.control({ type: 'text', minLength:'3', maxLength:'30'})
+            @!field.error()
+          @end
+        </div>
+
+        <div>
+          @field.root({ name: 'description' })
+            @!field.label({ text: 'Description' })
+            @!input.control({ type: 'text', minLength:'10', maxLength:'255' })
+            @!field.error()
+          @end
+        </div>
+
+        <div>
+          @!button({ text: 'Envoyez', type: 'submit' })
+        </div>
+      @end
+    </section>

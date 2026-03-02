@@ -1,0 +1,42 @@
+@let(editingId = request.input('edit'))
+
+@each(post in posts)
+  @let(isEditing = `${post.id}` === `${editingId}`)
+
+  <div class="flex">
+    @if(isEditing)
+      @form({ route: 'post.edit', routeParams: { id: post.id }, method: 'POST' })
+        <div>
+          @field.root({ name: 'title' })
+            @!field.label({ text: 'Modifier le titre' })
+            @!input.control({ type: 'text', minlength: '10', value: post.title })
+            @!field.error()
+          @end
+        </div>
+
+        <div>
+          @field.root({ name: 'description' })
+            @!field.label({ text: 'description' })
+            @!textarea.control({ minlength: '10', value: post.description })
+            @!field.error()
+          @end
+        </div>
+
+        <div>
+          @!button({ text: 'Enregistrer', type: 'submit' })
+          <a href="{{ urlFor('post') }}">Annuler</a>
+        </div>
+      @end
+    @else
+      <h2>
+        {{ post.title }}
+      </h2>
+      <div>
+        <p>{{{ excerpt(post.description) }}}</p>
+      </div>
+      <div>
+        <a href="{{ urlFor('posts') }}?edit={{ post.id }}">Edit</a>
+      </div>
+    @end
+  </div>
+@end
